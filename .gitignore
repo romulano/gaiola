@@ -1,0 +1,46 @@
+# ---------- segredos (nunca no git) ----------
+.env
+acesso.json
+
+# ---------- documentação interna ----------
+PLANO.md
+
+# ---------- dados da stack (Postgres e modelos do Ollama) ----------
+dados/
+
+# ---------- auditoria ----------
+# Ficam no git: os scripts, auditoria/excecoes.json, os locks (aprovadas.lock e
+# proprias.lock) e o veredito.json de cada artefato, o registro de cada decisão.
+# Ficam fora: binário, caches (base do Trivy, assinaturas do ClamAV, tar da base Debian),
+# pastas de trabalho e os relatórios brutos (regeneráveis com make auditar-imagens/imagens/modelo).
+auditoria/bin/
+auditoria/cache/
+auditoria/trab-*/
+auditoria/trabalho.*/
+auditoria/.modelo/
+auditoria/*.log
+auditoria/imagens/**
+!auditoria/imagens/**/
+!auditoria/imagens/**/veredito.json
+auditoria/proprias/**
+!auditoria/proprias/**/
+!auditoria/proprias/**/veredito.json
+auditoria/modelo/**
+!auditoria/modelo/**/
+!auditoria/modelo/**/veredito.json
+
+# ---------- Go ----------
+*.test
+*.out
+coverage.*
+go.work
+go.work.sum
+/gaiola
+/auditor
+
+# ---------- editor e sistema ----------
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store

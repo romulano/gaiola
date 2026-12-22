@@ -1,0 +1,22 @@
+# Postgres/pgvector efêmero para make teste-integracao: rede interna, sem volume, sem porta.
+name: gaiola-teste
+services:
+  postgres:
+    image: gaiola-postgres:dev
+    user: "1000:1000"
+    read_only: true
+    cap_drop: [ALL]
+    environment:
+      POSTGRES_USER: gaiola
+      POSTGRES_PASSWORD: teste-integracao-gaiola
+      POSTGRES_DB: gaiola
+    tmpfs: ["/var/lib/postgresql/data:uid=1000,gid=1000,mode=0700", "/tmp:mode=1777"]
+    security_opt: ["no-new-privileges:true"]
+    networks: [teste]
+    healthcheck:
+      test: ["CMD", "/usr/lib/postgresql/17/bin/pg_isready", "-h", "127.0.0.1", "-U", "gaiola", "-d", "gaiola"]
+      interval: 2s
+      retries: 30
+networks:
+  teste:
+    internal: true

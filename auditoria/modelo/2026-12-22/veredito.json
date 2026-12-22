@@ -1,0 +1,24 @@
+{
+  "tipo": "modelo",
+  "artefato": "bge-m3:567m",
+  "manifesto": "sha256:7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab",
+  "blob": "sha256:daec91ffb5dd0c27411bd71f29932917c49cf529a641d0168496c3a501e3062c",
+  "producao": true,
+  "data": "2026-12-22",
+  "aprovado": true,
+  "resumo": {
+    "critical": 0,
+    "high": 0,
+    "critical_com_correcao": 0,
+    "high_com_correcao": 0,
+    "segredos": 0,
+    "clamav": "limpo",
+    "setuid": 0,
+    "cron": 0,
+    "executaveis_ocultos": 0,
+    "usuarios_com_shell": 0,
+    "excecoes_desprezadas": 0
+  },
+  "bloqueios": [],
+  "excecoes_aplicadas": []
+}

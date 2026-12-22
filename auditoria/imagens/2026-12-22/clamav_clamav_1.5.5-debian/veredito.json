@@ -1,0 +1,23 @@
+{
+  "tipo": "imagem",
+  "artefato": "clamav/clamav:1.5.5-debian",
+  "digest": "sha256:cae7b04f62d66416f2355847b4b300df1d6c18244a15cc6ec1733665eafac9a4",
+  "producao": false,
+  "data": "2026-12-22",
+  "aprovado": true,
+  "resumo": {
+    "critical": 1,
+    "high": 71,
+    "critical_com_correcao": 0,
+    "high_com_correcao": 0,
+    "segredos": 0,
+    "clamav": "limpo",
+    "setuid": 11,
+    "cron": 2,
+    "executaveis_ocultos": 0,
+    "usuarios_com_shell": 1,
+    "excecoes_desprezadas": 0
+  },
+  "bloqueios": [],
+  "excecoes_aplicadas": []
+}

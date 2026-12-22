@@ -1,0 +1,10 @@
+# Somado ao compose.yaml pelo make quando o Docker tem o runtime nvidia.
+services:
+  ollama:
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]

@@ -1,0 +1,23 @@
+{
+  "tipo": "imagem",
+  "artefato": "gaiola-postgres:dev",
+  "digest": "sha256:2268774d757963dc6084fe7d6112e9c1c69d77ebf5cdafefc704c3d57e7ae822",
+  "producao": true,
+  "data": "2026-12-22",
+  "aprovado": true,
+  "resumo": {
+    "critical": 1,
+    "high": 75,
+    "critical_com_correcao": 0,
+    "high_com_correcao": 0,
+    "segredos": 0,
+    "clamav": "limpo",
+    "setuid": 0,
+    "cron": 2,
+    "executaveis_ocultos": 0,
+    "usuarios_com_shell": 2,
+    "excecoes_desprezadas": 0
+  },
+  "bloqueios": [],
+  "excecoes_aplicadas": []
+}

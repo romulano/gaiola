@@ -1,0 +1,7 @@
+# Escrito só por `make travar` (PLANO.md, seção 13). Não editar à mão.
+imagem  aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36  2026-12-22  auditoria/imagens/2026-12-22/aquasec_trivy_0.77.0
+imagem  clamav/clamav:1.5.5-debian@sha256:cae7b04f62d66416f2355847b4b300df1d6c18244a15cc6ec1733665eafac9a4  2026-12-22  auditoria/imagens/2026-12-22/clamav_clamav_1.5.5-debian
+imagem  ghcr.io/sigstore/cosign/cosign:v3.1.7@sha256:14c59b6bf8c81a92558aef3628978860e0ca4997797cff8d1bb363d61266134d  2026-12-22  auditoria/imagens/2026-12-22/ghcr.io_sigstore_cosign_cosign_v3.1.7
+imagem  golang:1.27-bookworm@sha256:d545147393d9f53226bb60624f0f53a6173493c9d3eb456ec800e15b9152036e  2026-12-22  auditoria/imagens/2026-12-22/golang_1.27-bookworm
+imagem  ollama/ollama:0.40.25@sha256:d77166071334b4e4f1047054cbf9492e444b2d34dcd4b4dea571ef3aeeed896d  2026-12-22  auditoria/imagens/2026-12-22/ollama_ollama_0.40.25
+modelo  bge-m3:567m  manifesto=sha256:7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab  blob=sha256:daec91ffb5dd0c27411bd71f29932917c49cf529a641d0168496c3a501e3062c  2026-12-22  auditoria/modelo/2026-12-22

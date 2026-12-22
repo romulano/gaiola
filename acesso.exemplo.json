@@ -1,0 +1,8 @@
+{
+  "chamadores": {
+    "cangaceiro": { "le": ["cangaceiro", "comum"], "escreve": ["cangaceiro"] },
+    "batedor":    { "le": ["batedor", "comum"],    "escreve": ["batedor"] },
+    "painel":     { "le": ["*"], "escreve": [], "geral": true },
+    "admin":      { "le": ["*"], "escreve": ["*"], "geral": true, "admin": true }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "tipo": "imagem",
+  "artefato": "gaiola-ollama:dev",
+  "digest": "sha256:b83572c239b08ee0d9d2f8a14b03715f9af2a0ef101d0bfb18555cfeb8893b6f",
+  "producao": true,
+  "data": "2026-12-22",
+  "aprovado": true,
+  "resumo": {
+    "critical": 0,
+    "high": 52,
+    "critical_com_correcao": 0,
+    "high_com_correcao": 0,
+    "segredos": 0,
+    "clamav": "limpo",
+    "setuid": 11,
+    "cron": 2,
+    "executaveis_ocultos": 0,
+    "usuarios_com_shell": 1,
+    "excecoes_desprezadas": 0
+  },
+  "bloqueios": [],
+  "excecoes_aplicadas": []
+}

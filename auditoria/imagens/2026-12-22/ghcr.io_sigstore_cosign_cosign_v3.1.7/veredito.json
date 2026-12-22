@@ -1,0 +1,23 @@
+{
+  "tipo": "imagem",
+  "artefato": "ghcr.io/sigstore/cosign/cosign:v3.1.7",
+  "digest": "sha256:14c59b6bf8c81a92558aef3628978860e0ca4997797cff8d1bb363d61266134d",
+  "producao": false,
+  "data": "2026-12-22",
+  "aprovado": true,
+  "resumo": {
+    "critical": 0,
+    "high": 5,
+    "critical_com_correcao": 0,
+    "high_com_correcao": 5,
+    "segredos": 0,
+    "clamav": "limpo",
+    "setuid": 0,
+    "cron": 0,
+    "executaveis_ocultos": 0,
+    "usuarios_com_shell": 0,
+    "excecoes_desprezadas": 0
+  },
+  "bloqueios": [],
+  "excecoes_aplicadas": []
+}

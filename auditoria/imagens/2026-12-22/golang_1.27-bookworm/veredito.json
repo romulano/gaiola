@@ -1,0 +1,23 @@
+{
+  "tipo": "imagem",
+  "artefato": "golang:1.27-bookworm",
+  "digest": "sha256:d545147393d9f53226bb60624f0f53a6173493c9d3eb456ec800e15b9152036e",
+  "producao": false,
+  "data": "2026-12-22",
+  "aprovado": true,
+  "resumo": {
+    "critical": 4,
+    "high": 213,
+    "critical_com_correcao": 0,
+    "high_com_correcao": 5,
+    "segredos": 0,
+    "clamav": "limpo",
+    "setuid": 13,
+    "cron": 3,
+    "executaveis_ocultos": 0,
+    "usuarios_com_shell": 1,
+    "excecoes_desprezadas": 0
+  },
+  "bloqueios": [],
+  "excecoes_aplicadas": []
+}

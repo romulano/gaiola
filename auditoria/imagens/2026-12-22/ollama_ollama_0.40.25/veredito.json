@@ -1,0 +1,23 @@
+{
+  "tipo": "imagem",
+  "artefato": "ollama/ollama:0.40.25",
+  "digest": "sha256:d77166071334b4e4f1047054cbf9492e444b2d34dcd4b4dea571ef3aeeed896d",
+  "producao": false,
+  "data": "2026-12-22",
+  "aprovado": true,
+  "resumo": {
+    "critical": 0,
+    "high": 2,
+    "critical_com_correcao": 0,
+    "high_com_correcao": 2,
+    "segredos": 0,
+    "clamav": "limpo",
+    "setuid": 12,
+    "cron": 3,
+    "executaveis_ocultos": 0,
+    "usuarios_com_shell": 2,
+    "excecoes_desprezadas": 0
+  },
+  "bloqueios": [],
+  "excecoes_aplicadas": []
+}

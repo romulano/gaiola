@@ -1,0 +1,5 @@
+# Escrito só pelo make (auditor travar-propria). Não editar à mão.
+propria  gaiola-base:trixie  sha256:c0bc0b1f231816a6c7096c75ddd611e742f705fc8fb1b1291767e328bacb592e  2026-12-22  auditoria/proprias/2026-12-22/gaiola-base_trixie
+propria  gaiola-ollama:dev  sha256:b83572c239b08ee0d9d2f8a14b03715f9af2a0ef101d0bfb18555cfeb8893b6f  2026-12-22  auditoria/proprias/2026-12-22/gaiola-ollama_dev
+propria  gaiola-postgres:dev  sha256:2268774d757963dc6084fe7d6112e9c1c69d77ebf5cdafefc704c3d57e7ae822  2026-12-22  auditoria/proprias/2026-12-22/gaiola-postgres_dev
+propria  gaiola:dev  sha256:9be15ff653fd7987fad21b4ba71c94afbcd45569c159fb485dc181742af8f725  2026-12-22  auditoria/proprias/2026-12-22-listagem/gaiola_dev

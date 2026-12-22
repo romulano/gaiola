@@ -1,0 +1,94 @@
+# Gaiola (PLANO.md, seção 12). Rode sempre pelo make: as três imagens são construídas aqui
+# (`make imagens`) e o make confere o ID de cada uma no auditoria/proprias.lock antes do up.
+name: gaiola
+
+x-endurecido: &endurecido
+  security_opt: ["no-new-privileges:true"]
+  logging:
+    driver: json-file
+    options: { max-size: "10m", max-file: "3" }
+
+services:
+  gaiola:
+    <<: *endurecido
+    image: gaiola:dev
+    read_only: true
+    cap_drop: [ALL]
+    tmpfs: ["/tmp:size=16m,mode=1777"]
+    user: "1000:1000"
+    environment:
+      GAIOLA_PG_URL: postgres://gaiola:${GAIOLA_PG_SENHA:?defina no .env}@postgres:5432/gaiola?sslmode=disable
+      GAIOLA_EMBED_URL: http://ollama:11434/v1/embeddings
+      GAIOLA_EMBED_MODELO: ${MODELO:?rode pelo make}
+      GAIOLA_ACESSO: /config/acesso.json
+      GAIOLA_TOKEN_CANGACEIRO: ${GAIOLA_TOKEN_CANGACEIRO:-}
+      GAIOLA_TOKEN_BATEDOR: ${GAIOLA_TOKEN_BATEDOR:-}
+      GAIOLA_TOKEN_PAINEL: ${GAIOLA_TOKEN_PAINEL:-}
+      GAIOLA_TOKEN_ADMIN: ${GAIOLA_TOKEN_ADMIN:-}
+      GAIOLA_BUSCA_TOP_K: ${GAIOLA_BUSCA_TOP_K:-6}
+      GAIOLA_BUSCA_PESO_SEMANTICO: ${GAIOLA_BUSCA_PESO_SEMANTICO:-1.0}
+      GAIOLA_BUSCA_PESO_TEXTUAL: ${GAIOLA_BUSCA_PESO_TEXTUAL:-1.0}
+      GAIOLA_BUSCA_SIMILARIDADE_MINIMA: ${GAIOLA_BUSCA_SIMILARIDADE_MINIMA:-0.5}
+      GAIOLA_BUSCA_TEXTUAL_OPERADOR: ${GAIOLA_BUSCA_TEXTUAL_OPERADOR:-ou}
+    volumes:
+      - ./acesso.json:/config/acesso.json:ro
+    ports:
+      - "127.0.0.1:${GAIOLA_PORTA:-8080}:8080"
+    networks: [gaiola_interna, gaiola_borda]
+    depends_on:
+      postgres: { condition: service_healthy }
+      ollama:   { condition: service_healthy }
+    restart: on-failure:3
+    healthcheck:
+      test: ["CMD", "/usr/local/bin/gaiola", "saude"]
+      interval: 10s
+      timeout: 6s
+      retries: 3
+      start_period: 150s
+
+  postgres:
+    <<: *endurecido
+    image: gaiola-postgres:dev
+    user: "1000:1000"
+    read_only: true
+    cap_drop: [ALL]
+    tmpfs: ["/tmp:size=64m,mode=1777"]
+    environment:
+      POSTGRES_USER: gaiola
+      POSTGRES_DB: gaiola
+      POSTGRES_PASSWORD: ${GAIOLA_PG_SENHA:?defina no .env}
+    volumes:
+      - ${GAIOLA_DADOS_HOST:?defina no .env}/postgres:/var/lib/postgresql/data
+    networks: [gaiola_interna]
+    shm_size: 256m
+    healthcheck:
+      test: ["CMD", "/usr/lib/postgresql/17/bin/pg_isready", "-h", "127.0.0.1", "-U", "gaiola", "-d", "gaiola"]
+      interval: 5s
+      retries: 20
+    restart: unless-stopped
+
+  ollama:
+    <<: *endurecido
+    image: gaiola-ollama:dev
+    user: "1000:1000"
+    read_only: true
+    cap_drop: [ALL]
+    tmpfs: ["/tmp:size=256m,mode=1777"]
+    environment:
+      OLLAMA_KEEP_ALIVE: "-1"
+      OLLAMA_NOPRUNE: "1"
+    volumes:
+      - ${GAIOLA_DADOS_HOST:?defina no .env}/ollama:/dados
+    networks: [gaiola_interna]
+    healthcheck:
+      test: ["CMD", "/usr/bin/ollama", "list"]
+      interval: 5s
+      retries: 20
+    restart: unless-stopped
+
+networks:
+  gaiola_interna:
+    internal: true
+  gaiola_borda:
+    driver_opts:
+      com.docker.network.bridge.enable_ip_masquerade: "false"
